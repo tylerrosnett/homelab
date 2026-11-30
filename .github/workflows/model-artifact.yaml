@@ -25,7 +25,7 @@ env:
   MODCTL_VERSION: v0.2.1
   MODCTL_SHA256: f1afdb9fd49f34447f24da9cdc7e359a9715f04ecc61363b014dee46efa02e48
   # renovate: datasource=pypi depName=huggingface_hub
-  HF_HUB_VERSION: 2.4.0
+  HF_HUB_VERSION: 2.5.0
 
 jobs:
   specs:
