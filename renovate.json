@@ -88,6 +88,11 @@
       "groupName": "external-dns"
     },
     {
+      "description": "Group the agentgateway chart with its CRD chart (same repo, same version, released together)",
+      "matchDepNames": ["agentgateway", "agentgateway-crds"],
+      "groupName": "agentgateway"
+    },
+    {
       "description": "Group the Garage GitRepository tag (the chart is script/helm/garage at that tag) with the Garage image",
       "matchPackageNames": ["deuxfleurs-org/garage", "dxflrs/amd64_garage"],
       "groupName": "garage"
