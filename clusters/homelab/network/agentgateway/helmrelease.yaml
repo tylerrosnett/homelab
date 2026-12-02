@@ -13,7 +13,7 @@ spec:
   chart:
     spec:
       chart: agentgateway
-      version: v1.7.0
+      version: v1.8.1
       sourceRef:
         kind: HelmRepository
         name: agentgateway
@@ -27,11 +27,11 @@ spec:
   values:
     controller:
       image:
-        tag: v1.7.0@sha256:87c1363bf0cbc7fdb375866e592294114c8763097d2d0c9fc45fcb1fe00a4ab8
+        tag: v1.8.1@sha256:3020537a8a54041b7fdfe011e1510d24956056ca82788beb72e9e2643f465813
     # Data-plane image the controller deploys for each Gateway.
     proxy:
       image:
-        tag: v1.7.0@sha256:60216aafb03d37f94e952ff3d51d2f630a65b10ecaebdc0a864882f92610c45b
+        tag: v1.8.1@sha256:d6298255637ec9712b02287d7eb097dc419dd2093b0946567714b51838b9b695
     # Needed for HTTPRoute backendRefs to InferencePool. Cilium does not implement it.
     inferenceExtension:
       enabled: true
