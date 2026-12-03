@@ -98,6 +98,11 @@
       "groupName": "agentgateway"
     },
     {
+      "description": "cr.agentgateway.dev/controller also carries v2.2.x tags, built in February 2026 and older than the v1.x line. Widen this when agentgateway itself reaches v2.",
+      "matchDepNames": ["cr.agentgateway.dev/controller"],
+      "allowedVersions": "/^v1\\./"
+    },
+    {
       "description": "Group the open-webui chart with the digest-pinned image in its HelmRelease values",
       "matchDepNames": ["open-webui", "ghcr.io/open-webui/open-webui"],
       "groupName": "open-webui"
