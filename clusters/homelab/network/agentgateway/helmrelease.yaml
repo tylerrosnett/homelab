@@ -30,7 +30,7 @@ spec:
         # needed bc renovate only tracks a tag that has a repository key beside it.
         registry: cr.agentgateway.dev
         repository: controller
-        tag: v1.8.1@sha256:3020537a8a54041b7fdfe011e1510d24956056ca82788beb72e9e2643f465813
+        tag: v2.2.1@sha256:71caafdc8ec01b5ef7ff4646dee66ebd350605d2ff0ef0d8ed1c49d9f4545df4
     # Data-plane image the controller deploys for each Gateway.
     proxy:
       image:
