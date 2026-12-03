@@ -88,9 +88,27 @@
       "groupName": "external-dns"
     },
     {
-      "description": "Group the agentgateway chart with its CRD chart (same repo, same version, released together)",
-      "matchDepNames": ["agentgateway", "agentgateway-crds"],
+      "description": "Group the agentgateway chart, its CRD chart and the two digest-pinned images in the HelmRelease values (same repo, same version, released together)",
+      "matchDepNames": [
+        "agentgateway",
+        "agentgateway-crds",
+        "cr.agentgateway.dev/controller",
+        "cr.agentgateway.dev/agentgateway"
+      ],
       "groupName": "agentgateway"
+    },
+    {
+      "description": "Group the open-webui chart with the digest-pinned image in its HelmRelease values",
+      "matchDepNames": ["open-webui", "ghcr.io/open-webui/open-webui"],
+      "groupName": "open-webui"
+    },
+    {
+      "description": "Group the llm-d router chart with the digest-pinned endpoint picker image in its HelmRelease values",
+      "matchDepNames": [
+        "llm-d-router-gateway",
+        "ghcr.io/llm-d/llm-d-router-endpoint-picker"
+      ],
+      "groupName": "llm-d-router"
     },
     {
       "description": "Group the Garage GitRepository tag (the chart is script/helm/garage at that tag) with the Garage image",

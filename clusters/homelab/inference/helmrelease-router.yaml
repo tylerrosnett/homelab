@@ -35,6 +35,9 @@ spec:
           app: vllm
       epp:
         image:
+          # needed bc renovate only tracks a tag that has a repository key beside it.
+          registry: ghcr.io/llm-d
+          repository: llm-d-router-endpoint-picker
           tag: v1.0.0@sha256:024188e998f516879f68532016ca24fabca00afbdcc2af9a61b17634e197df2c
         # Chart default requests 8 CPU / 8Gi, sized for large fleets.
         resources:
