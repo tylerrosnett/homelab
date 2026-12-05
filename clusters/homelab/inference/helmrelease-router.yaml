@@ -12,7 +12,7 @@ spec:
   chart:
     spec:
       chart: llm-d-router-gateway
-      version: v1.0.0
+      version: v1.1.0
       sourceRef:
         kind: HelmRepository
         name: llm-d
@@ -38,7 +38,7 @@ spec:
           # needed bc renovate only tracks a tag that has a repository key beside it.
           registry: ghcr.io/llm-d
           repository: llm-d-router-endpoint-picker
-          tag: v1.0.0@sha256:024188e998f516879f68532016ca24fabca00afbdcc2af9a61b17634e197df2c
+          tag: v1.1.0@sha256:66cac0fba6de24a582e3cc8b1bd5d4b803da8dbfcb78aec08fb1192faff60940
         # Chart default requests 8 CPU / 8Gi, sized for large fleets.
         resources:
           requests:
