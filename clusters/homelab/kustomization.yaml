@@ -23,6 +23,7 @@ resources:
   - network/tailscale.yaml
   - network/tailscale-connectors.yaml
   - storage/longhorn.yaml
+  - storage/longhorn-jobs.yaml
   - storage/garage.yaml
   - storage/cloudnative-pg.yaml
   - observability/kube-prometheus-stack.yaml

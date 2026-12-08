@@ -1,0 +1,17 @@
+# The default group covers every volume that has no recurring job of its own;
+# a volume labelled for another job is skipped.
+# Trim frees the volume head and the system snapshots directly below it. Leave
+# removeSnapshotsDuringFilesystemTrim off: it also purges snapshots taken by hand.
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: filesystem-trim
+  namespace: longhorn-system
+spec:
+  name: filesystem-trim
+  task: filesystem-trim
+  cron: "0 4 * * *"  # UTC
+  groups:
+    - default
+  retain: 0
+  concurrency: 1
