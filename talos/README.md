@@ -83,4 +83,6 @@ talosctl gen secrets -o talsecret.sops.yaml && sops -e -i talsecret.sops.yaml
 | oak | 10.10.10.5 | controlplane |
 | maple | 10.10.10.6 | controlplane |
 | pine | 10.10.10.7 | controlplane |
+| baobab | 10.10.10.9 | worker |
+| redwood | 10.10.10.10 | worker |
 | VIP | 10.10.10.246 | Kubernetes API |

@@ -25,6 +25,7 @@ A Talos Kubernetes cluster on three Lenovo ThinkCentre Tiny PCs, plus a gaming d
 | --- | --- | --- |
 | `oak`, `maple`, `pine` | Control plane, schedulable | 10.10.10.5, .6, .7 |
 | `willow` | GPU worker (RTX 3080), dual-boots | 10.10.10.8 |
+| `baobab`, `redwood` | Workers, Dell R640, drives for the `longhorn-big` classes | 10.10.10.9, .10 |
 | API VIP | | 10.10.10.246 |
 
 Versions: `talos/versions.env`.

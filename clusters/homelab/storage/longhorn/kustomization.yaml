@@ -4,5 +4,6 @@ resources:
   - namespace.yaml
   - repository.yaml
   - helmrelease.yaml
+  - storageclass-big.yaml
   - httproute.yaml
   - networkpolicy.yaml

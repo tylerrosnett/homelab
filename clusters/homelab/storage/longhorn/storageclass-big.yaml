@@ -1,0 +1,43 @@
+# Classes whose copies live only on the big nodes' drives (Longhorn disk tag "big", set at
+# join by talos/nodes/worker/<node>.yaml). allowEmptyDiskSelectorVolume: false in the
+# HelmRelease keeps every other class off those drives. Parameters otherwise match the
+# chart's default longhorn class. Retain keeps the data when a claim is deleted.
+#
+# Two copies, one on each big node.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: longhorn-big
+provisioner: driver.longhorn.io
+allowVolumeExpansion: true
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+parameters:
+  numberOfReplicas: "2"
+  diskSelector: big
+  dataLocality: disabled
+  dataEngine: v1
+  disableRevisionCounter: "true"
+  staleReplicaTimeout: "30"
+  fsType: ext4
+---
+# One copy, on the drive of the node the pod runs on, for workloads that keep their own
+# second copy (a database with a standby). The volume cannot move to another node, and
+# Longhorn writes no node affinity on the volume for strict-local, so the workload must pin
+# its pods to the big nodes itself (homelab/node-class: big).
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: longhorn-big-local
+provisioner: driver.longhorn.io
+allowVolumeExpansion: true
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+parameters:
+  numberOfReplicas: "1"
+  diskSelector: big
+  dataLocality: strict-local
+  dataEngine: v1
+  disableRevisionCounter: "true"
+  staleReplicaTimeout: "30"
+  fsType: ext4

@@ -1,0 +1,48 @@
+# Dell PowerEdge R640. The install disk is the 480 GB Intel SATA SSD behind the PERC in
+# pass-through, which cuts the reported model to 16 characters. The size bound keeps the
+# installer off both NVMe drives even if the model match were ever wrong. Installing Talos
+# wipes the whole selected disk, and wipe: false does not prevent that.
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: 'disk.model == "INTEL SSDSC2BB48" && disk.size <= 500u * GB'
+  wipe: false
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: 'off'
+hostname: redwood
+---
+# Both Broadcom 25GbE ports are cabled to the same switch. Only eno1np0 carries an address.
+apiVersion: v1alpha1
+kind: LinkConfig
+name: eno1np0
+addresses:
+  - address: 10.10.10.10/24
+routes:
+  - gateway: 10.10.10.1
+---
+# Longhorn's drive is the 1.92 TB Samsung PM983 NVMe. The 512 GB WDC NVMe stays unused.
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: longhorn
+provisioning:
+  diskSelector:
+    match: 'disk.model == "SAMSUNG MZ1LB1T9HALS-00007" && !system_disk'
+  minSize: 1TB
+  grow: true
+filesystem:
+  type: xfs
+---
+# A worker cannot change its own taints after joining; this node has none, so any pod may
+# run here. Stored data is split instead: Longhorn adds this node's drive with the disk tag
+# "big" (createDefaultDiskLabeledNodes reads the label and annotation below), and only the
+# longhorn-big classes place copies on tagged drives.
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  homelab/node-class: big
+  node.longhorn.io/create-default-disk: config
+annotations:
+  node.longhorn.io/default-disks-config: '[{"path":"/var/mnt/longhorn","allowScheduling":true,"tags":["big"]}]'

@@ -27,6 +27,13 @@ spec:
     defaultSettings:
       defaultDataPath: /var/mnt/longhorn  # Talos UserVolume; unconverted nodes keep /var/lib/longhorn
       defaultReplicaCount: 3
+      # A new node gets a Longhorn drive only when it carries the label
+      # node.longhorn.io/create-default-disk. Nodes that already have a drive keep it.
+      # The big nodes set the label and their drive's "big" tag in their Talos files.
+      createDefaultDiskLabeledNodes: true
+      # Volumes that ask for no disk tag (the shared longhorn class) stay off tagged
+      # drives, so the big nodes' drives hold only longhorn-big* volumes.
+      allowEmptyDiskSelectorVolume: false
     persistence:
       defaultClass: true
       defaultClassReplicaCount: 3
