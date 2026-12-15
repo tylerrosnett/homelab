@@ -34,6 +34,12 @@ spec:
       # Volumes that ask for no disk tag (the shared longhorn class) stay off tagged
       # drives, so the big nodes' drives hold only longhorn-big* volumes.
       allowEmptyDiskSelectorVolume: false
+      # Volumes may be promised 150% of a drive's unreserved space. The big drives
+      # reserve 707 GB (their Talos files), which caps their promises at 1,819 GB of
+      # 1,919 GB. The small drives' promises already exceed what a 100% setting allows,
+      # so the cap on the big drives comes from their reserve. Changing this number
+      # moves that cap.
+      storageOverProvisioningPercentage: 150
     persistence:
       defaultClass: true
       defaultClassReplicaCount: 3

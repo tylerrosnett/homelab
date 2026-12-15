@@ -45,4 +45,8 @@ labels:
   homelab/node-class: big
   node.longhorn.io/create-default-disk: config
 annotations:
-  node.longhorn.io/default-disks-config: '[{"path":"/var/mnt/longhorn","allowScheduling":true,"tags":["big"]}]'
+  # storageReserved: 707 GB of the 1,919 GB drive. With Longhorn's 150% over-provisioning
+  # (helmrelease.yaml), volumes can be promised (1,919 - 707) x 1.5 = 1,819 GB, less than
+  # the drive holds. Longhorn reads this only when it first adds the drive; an existing
+  # drive's reserve is set on its nodes.longhorn.io object.
+  node.longhorn.io/default-disks-config: '[{"path":"/var/mnt/longhorn","allowScheduling":true,"tags":["big"],"storageReserved":707000000000}]'
