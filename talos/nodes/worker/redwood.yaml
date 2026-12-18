@@ -35,15 +35,16 @@ provisioning:
 filesystem:
   type: xfs
 ---
-# A worker cannot change its own taints after joining; this node has none, so any pod may
-# run here. Stored data is split instead: Longhorn adds this node's drive with the disk tag
-# "big" (createDefaultDiskLabeledNodes reads the label and annotation below), and only the
-# longhorn-big classes place copies on tagged drives.
+# A worker cannot change its own taints after joining. Longhorn adds this node's drive with
+# the disk tag "big" (createDefaultDiskLabeledNodes reads the label and annotation below), and
+# only the longhorn-big classes place copies on tagged drives.
 apiVersion: v1alpha1
 kind: KubeNodeConfig
 labels:
   homelab/node-class: big
   node.longhorn.io/create-default-disk: config
+taints:
+  homelab/node-class: big:NoSchedule
 annotations:
   # storageReserved: 707 GB of the 1,919 GB drive. With Longhorn's 150% over-provisioning
   # (helmrelease.yaml), volumes can be promised (1,919 - 707) x 1.5 = 1,819 GB, less than
