@@ -1,0 +1,83 @@
+# The listener's model router picks a model by the request's `model` field; the most
+# specific match wins, so gpt-* beats the * catch-all. A model whose authorization fails
+# is skipped, so a gpt-* request without a valid ChatGPT token falls through to Anthropic.
+#
+# Claude: no auth block. Claude Code's plan OAuth token in Authorization is forwarded as is.
+# Permissive JWT auth leaves an invalid x-chatgpt-token in place, so strip it here.
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayModel
+metadata:
+  name: claude
+  namespace: llm-gateway
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: llm-gateway
+      sectionName: http
+  match:
+    model: "*"
+  provider: Anthropic
+  policies:
+    headers:
+      request:
+        remove:
+          - x-chatgpt-token
+          - chatgpt-account-id
+---
+# ChatGPT plan through the endpoint Codex CLI uses. passthrough puts the ChatGPT token that
+# the JWT policy validated (and stripped) into Authorization, replacing the Claude token.
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayModel
+metadata:
+  name: chatgpt
+  namespace: llm-gateway
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: llm-gateway
+      sectionName: http
+  match:
+    model: gpt-*
+  provider: OpenAI
+  baseURL: https://chatgpt.com/backend-api/codex
+  policies:
+    authorization:
+      action: Require
+      policy:
+        matchExpressions:
+          - has(jwt.sub)
+    auth:
+      passthrough: {}
+    headers:
+      request:
+        set:
+          - name: originator
+            value: codex_cli_rs
+          - name: OpenAI-Beta
+            value: responses=experimental
+    transformations:
+      # Without cache marks the system prompt converts to `instructions`.
+      - field: system
+        expression: 'llmRequest.system.map(b, {"type": "text", "text": b.text})'
+    finalTransformations:
+      - field: store
+        expression: "false"
+      # ChatGPT logins reject these fields. An expression that fails to evaluate removes the field.
+      - field: metadata
+        expression: llmRequest.remove_this_field
+      - field: temperature
+        expression: llmRequest.remove_this_field
+      - field: top_p
+        expression: llmRequest.remove_this_field
+      - field: service_tier
+        expression: llmRequest.remove_this_field
+      # ChatGPT logins reject system-role messages (Codex sends these as developer messages)
+      # and cache breakpoints on these models.
+      - field: input
+        expression: >-
+          llmRequest.input.map(i, i
+          .merge(has(i.role) && i.role == "system" ? {"role": "developer"} : {})
+          .merge(has(i.content) && type(i.content) == list ? {"content": i.content.map(c, type(c) == map ? c.filterKeys(k, k != "prompt_cache_breakpoint") : c)} : {})
+          .merge(has(i.output) && type(i.output) == list ? {"output": i.output.map(c, type(c) == map ? c.filterKeys(k, k != "prompt_cache_breakpoint") : c)} : {}))

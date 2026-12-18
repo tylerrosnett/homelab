@@ -1,0 +1,31 @@
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: llm-gateway
+  namespace: llm-gateway
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: llm-gateway
+  frontend:
+    http:
+      # 10 MiB: Claude Code's requests on a plan login outgrow the default buffer
+      maxBufferSize: 10485760
+  traffic:
+    # The ChatGPT access token from Codex CLI's login, sent by the client in
+    # x-chatgpt-token. A valid token is stripped here and re-added for the chatgpt model
+    # only (models.yaml). Permissive: a missing, expired or bad token never rejects the
+    # request, so Claude keeps working; such a token also stays on the request.
+    jwtAuthentication:
+      mode: Permissive
+      location:
+        header:
+          name: x-chatgpt-token
+      providers:
+        - issuer: https://auth.openai.com
+          audiences:
+            - https://api.openai.com/v1
+          jwks:
+            remote:
+              url: https://auth.openai.com/.well-known/jwks.json
