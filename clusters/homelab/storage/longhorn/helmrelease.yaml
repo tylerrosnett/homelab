@@ -44,6 +44,10 @@ spec:
       # nodes, which hold the longhorn-big replicas. Longhorn applies a change here to an
       # instance manager only once no engine or replica runs on it.
       taintToleration: "homelab/node-class=big:NoSchedule"
+      # Longhorn changes tolerations on running components only when every volume is
+      # detached, but components it creates read the setting above. An upgrade creates new
+      # instance managers and engine images, and live engine upgrades move volumes onto them.
+      concurrentAutomaticEngineUpgradePerNodeLimit: 1
     longhornManager:
       tolerations:
         - key: homelab/node-class
