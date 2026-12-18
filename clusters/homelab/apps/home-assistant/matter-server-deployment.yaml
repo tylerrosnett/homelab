@@ -21,6 +21,10 @@ spec:
     spec:
       hostNetwork: true
       dnsPolicy: ClusterFirstWithHostNet
+      # PRIMARY_INTERFACE=eno1 and the Thread sysctls exist only on the ThinkCentre control-plane
+      # nodes; on an R640 (eno1np0) the server exits with "Unknown interface: eno1".
+      nodeSelector:
+        node-role.kubernetes.io/control-plane: ""
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
