@@ -1,0 +1,26 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: jellyfin-ingress
+  namespace: jellyfin
+spec:
+  endpointSelector:
+    matchLabels:
+      app: jellyfin
+  ingress:
+    - fromEntities:
+        - ingress
+        - host
+        - remote-node
+    # The Tailscale operator runs the Funnel proxy in its own namespace and
+    # labels it with the Ingress it serves.
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: tailscale
+            tailscale.com/parent-resource-type: ingress
+            tailscale.com/parent-resource-ns: jellyfin
+            tailscale.com/parent-resource: jellyfin
+      toPorts:
+        - ports:
+            - port: "8096"
+              protocol: TCP
