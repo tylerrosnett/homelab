@@ -22,6 +22,11 @@ spec:
       # Transcoding is software-only and would starve etcd on the control planes.
       nodeSelector:
         homelab/node-class: big
+      tolerations:
+        - key: homelab/node-class
+          operator: Equal
+          value: big
+          effect: NoSchedule
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
