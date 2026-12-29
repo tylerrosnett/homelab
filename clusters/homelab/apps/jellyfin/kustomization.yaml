@@ -7,4 +7,4 @@ resources:
   - service.yaml
   - httproute.yaml
   - networkpolicy.yaml
-  # - funnel-ingress.yaml
+  - funnel-ingress.yaml
