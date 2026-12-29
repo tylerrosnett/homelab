@@ -35,7 +35,8 @@ spec:
   # so any other uid gets EACCES before reaching the tmp mount. The tmp
   # emptyDir exists because readOnlyRootFilesystem blocks writes everywhere
   # else; /var/log/nginx stays unmounted because the image symlinks its logs
-  # to stdout/stderr and a mount would hide that.
+  # to stdout/stderr and a mount would hide that. Chart 0.1.3's image keeps its
+  # pid and temp files under /tmp, so /tmp must be writable too.
   postRenderers:
     - kustomize:
         patches:
@@ -71,8 +72,12 @@ spec:
                             mountPath: /var/lib/nginx/tmp
                           - name: nginx-run
                             mountPath: /run
+                          - name: tmp
+                            mountPath: /tmp
                     volumes:
                       - name: nginx-tmp
                         emptyDir: {}
                       - name: nginx-run
+                        emptyDir: {}
+                      - name: tmp
                         emptyDir: {}
