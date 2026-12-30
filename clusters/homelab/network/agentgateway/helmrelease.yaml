@@ -13,7 +13,7 @@ spec:
   chart:
     spec:
       chart: agentgateway
-      version: v1.8.1
+      version: v1.9.0
       sourceRef:
         kind: HelmRepository
         name: agentgateway
@@ -30,14 +30,14 @@ spec:
         # needed bc renovate only tracks a tag that has a repository key beside it.
         registry: cr.agentgateway.dev
         repository: controller
-        tag: v1.8.1@sha256:3020537a8a54041b7fdfe011e1510d24956056ca82788beb72e9e2643f465813
+        tag: v1.9.0@sha256:6bb0fa0e21c4e7ae03b29a22177fe683785cca64f171f202c3b99d47e4ede206
     # Data-plane image the controller deploys for each Gateway.
     proxy:
       image:
         # needed bc renovate only tracks a tag that has a repository key beside it.
         registry: cr.agentgateway.dev
         repository: agentgateway
-        tag: v1.8.1@sha256:d6298255637ec9712b02287d7eb097dc419dd2093b0946567714b51838b9b695
+        tag: v1.9.0@sha256:0901adf21d6f3826ecefb63724e1501704815eb7e60fd09e9382200624f10673
     # Needed for HTTPRoute backendRefs to InferencePool. Cilium does not implement it.
     inferenceExtension:
       enabled: true
